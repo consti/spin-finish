@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spin Finish · The Chemistry of Fiber Lubricants</title>
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#10151f;
+    --panel:#141b27;
+    --panel2:#1b2433;
+    --line:#26334a;
+    --txt:#e8eef7;
+    --muted:#94a6c0;
+    --accent:#34e0c4;
+    --accent2:#4d8dff;
+    --warn:#ff7a59;
+    --good:#48d597;
+    --bad:#ff5d6c;
+    --gold:#ffce5c;
+    --lub:#4d8dff;
+    --emu:#34e0c4;
+    --ast:#ffce5c;
+    --add:#c08bff;
+    --r:16px;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:radial-gradient(1200px 700px at 80% -10%, #16203100, #0a0e14),
+      linear-gradient(180deg,#0a0e14,#0c1119 40%,#0a0e14);
+    color:var(--txt);
+    font:16px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+  h3{font-size:1.2rem}
+  p{margin:0 0 1em}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .accent{color:var(--accent)}
+  .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* HEADER */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,14,20,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--accent),var(--accent2),var(--add),var(--accent));box-shadow:0 0 18px rgba(52,224,196,.45);position:relative;flex:0 0 auto}
+  .logo .dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#0a0e14}
+  .nav{display:flex;align-items:center;gap:6px}
+  .nav a{color:var(--muted);text-decoration:none;font-size:.86rem;padding:7px 10px;border-radius:9px;font-weight:600;white-space:nowrap}
+  .nav a:hover{color:var(--txt);background:var(--panel2)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
+  .lang button{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:.8rem;padding:7px 11px;cursor:pointer}
+  .lang button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121a}
+  @media(max-width:760px){.nav a:not(.cta){display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:64px 0 40px;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);background:var(--panel);padding:6px 13px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.3rem,6.4vw,4.4rem);font-weight:900;margin:0 0 .25em;letter-spacing:-.03em}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:640px}
+  .hero canvas{display:block;width:100%;height:300px;margin-top:26px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,#0c121d,#0a0e14);box-shadow:var(--shadow)}
+  .scrollcue{margin-top:18px;color:var(--muted);font-size:.82rem;display:flex;align-items:center;gap:8px;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+
+  /* SECTION SHELL */
+  section.block{padding:62px 0;border-top:1px solid var(--line)}
+  .sub{color:var(--muted);max-width:680px;margin-bottom:30px}
+  .tag{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* CARDS GRID (why) */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.grid4{grid-template-columns:1fr}}
+  .jcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .25s,border-color .25s,background .25s;cursor:default}
+  .jcard:hover{transform:translateY(-6px);border-color:var(--accent);background:var(--panel2)}
+  .jcard .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--panel2);border:1px solid var(--line)}
+  .jcard h3{margin-bottom:6px}
+  .jcard p{font-size:.9rem;color:var(--muted);margin:0}
+  .jcard svg{width:24px;height:24px}
+
+  /* FORMULATION BUILDER */
+  .builder{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+  @media(max-width:840px){.builder{grid-template-columns:1fr}}
+  .sliders{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .srow{margin-bottom:18px}
+  .srow:last-child{margin-bottom:0}
+  .srow .lab{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-weight:600;font-size:.92rem}
+  .srow .pct{font-family:"SF Mono",ui-monospace,monospace;font-weight:800;font-size:1rem}
+  .swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:middle}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:var(--panel2);outline:none;border:1px solid var(--line)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#fff,#cfe);border:3px solid var(--accent2);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent2);cursor:pointer}
+  .donutwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center}
+  .donutwrap svg{max-width:240px;width:100%}
+  .verdict{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--panel2);text-align:left;min-height:58px;display:flex;align-items:center;gap:10px;transition:.3s}
+  .verdict.good{border-color:var(--good);background:rgba(72,213,151,.1);color:#bff3da}
+  .verdict.warn{border-color:var(--warn);background:rgba(255,122,89,.1);color:#ffd2c4}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .presets button,.btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:10px;font-weight:600;font-size:.86rem;cursor:pointer;transition:.2s}
+  .presets button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;font-size:.82rem;color:var(--muted)}
+
+  /* ENCYCLOPEDIA */
+  .accord{display:grid;gap:12px}
+  .acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .acc .head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .acc .head:hover{background:var(--panel2)}
+  .acc .bar3{width:8px;align-self:stretch;border-radius:99px;flex:0 0 auto}
+  .acc .htxt{flex:1}
+  .acc .htxt h3{margin:0;font-size:1.05rem}
+  .acc .htxt .rng{font-size:.8rem;color:var(--muted);font-family:"SF Mono",monospace}
+  .acc .chev{transition:transform .3s;color:var(--muted)}
+  .acc.open .chev{transform:rotate(180deg)}
+  .acc .body{max-height:0;overflow:hidden;transition:max-height .4s ease;border-top:1px solid transparent}
+  .acc.open .body{max-height:420px;border-top-color:var(--line)}
+  .acc .body .pad{padding:18px 20px;color:var(--muted);font-size:.93rem}
+  .acc .body .pad strong{color:var(--txt)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{font-family:"SF Mono",monospace;font-size:.76rem;background:var(--panel2);border:1px solid var(--line);padding:5px 10px;border-radius:8px;color:var(--accent)}
+
+  /* PIPELINE */
+  .pipe{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .pstep{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;cursor:pointer;transition:.25s;position:relative;text-align:center}
+  .pstep:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .pstep.active{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent) inset}
+  .pstep .num{font-family:"SF Mono",monospace;font-size:.74rem;color:var(--accent2);font-weight:800}
+  .pstep .nm{font-weight:700;font-size:.92rem;margin-top:4px}
+  .pdetail{display:grid;grid-template-columns:1fr 320px;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;align-items:center}
+  @media(max-width:760px){.pdetail{grid-template-columns:1fr}}
+  .pdetail h3{color:var(--accent)}
+  .pdetail p{color:var(--muted);margin:0}
+  .pdetail canvas{width:100%;height:200px;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+
+  /* DEMO */
+  .demo{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}}
+  .demo canvas{width:100%;height:260px;border-radius:var(--r);border:1px solid var(--line);background:#0a0e14}
+  .controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .toggle{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .switch{position:relative;width:58px;height:31px;border-radius:99px;background:var(--bad);border:1px solid var(--line);cursor:pointer;transition:.3s;flex:0 0 auto}
+  .switch.on{background:var(--good)}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.3s}
+  .switch.on::after{left:30px}
+  .gauge{margin-top:14px}
+  .gauge .glab{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:6px}
+  .gbar{height:14px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .gfill{height:100%;width:20%;border-radius:99px;transition:width .25s,background .25s}
+
+  /* QC mini game */
+  .qc{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start}
+  @media(max-width:760px){.qc{grid-template-columns:1fr}}
+  .qcpanel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .lamp{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .lamp:last-child{border-bottom:0}
+  .led{width:14px;height:14px;border-radius:50%;flex:0 0 auto;background:var(--bad);box-shadow:0 0 10px var(--bad)}
+  .led.ok{background:var(--good);box-shadow:0 0 10px var(--good)}
+  .shipbox{text-align:center;padding:26px;border-radius:var(--r);border:2px dashed var(--line);font-weight:800;font-size:1.15rem;transition:.3s}
+  .shipbox.pass{border-color:var(--good);background:rgba(72,213,151,.08);color:var(--good)}
+  .shipbox.fail{border-color:var(--bad);background:rgba(255,93,108,.08);color:var(--bad)}
+  .qval{font-family:"SF Mono",monospace;color:var(--accent);font-weight:800}
+
+  /* QUIZ */
+  .quiz{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;max-width:760px}
+  .q{margin-bottom:22px}
+  .q:last-of-type{margin-bottom:8px}
+  .q .qt{font-weight:700;margin-bottom:12px}
+  .opts{display:grid;gap:9px}
+  .opt{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:12px 15px;border-radius:11px;cursor:pointer;font-size:.92rem;transition:.18s}
+  .opt:hover{border-color:var(--accent2)}
+  .opt.correct{border-color:var(--good);background:rgba(72,213,151,.14)}
+  .opt.wrong{border-color:var(--bad);background:rgba(255,93,108,.14)}
+  .opt:disabled{cursor:default}
+  .score{margin-top:14px;font-weight:800;font-size:1.05rem}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:46px 0;color:var(--muted);font-size:.88rem}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+  .gloss div{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .gloss b{color:var(--txt)}
+  .foot-note{margin-top:18px;font-size:.8rem;opacity:.75}
+  ::selection{background:var(--accent);color:#06121a}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span><span data-i18n="brand">Spin Finish Lab</span></div>
+    <nav class="nav">
+      <a href="#why" data-i18n="nav_why">Why</a>
+      <a href="#builder" data-i18n="nav_build">Formulate</a>
+      <a href="#components" data-i18n="nav_comp">Components</a>
+      <a href="#process" data-i18n="nav_proc">Process</a>
+      <a href="#demo" data-i18n="nav_demo">Demo</a>
+      <a href="#quiz" data-i18n="nav_quiz">Quiz</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" class="on" aria-pressed="true">EN</button>
+        <button id="lang-de" aria-pressed="false">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">⚗️ <span data-i18n="hero_eyebrow">Fiber Chemistry · Interactive</span></span>
+    <h1><span data-i18n="hero_t1">The Invisible Film That Makes</span> <span class="grad" data-i18n="hero_t2">Synthetic Fibers Run</span></h1>
+    <p class="lede" data-i18n="hero_lede">Spin finish is the multi-component lubricant emulsion sprayed onto freshly spun filaments. A few grams per kilo — yet without it, modern fiber spinning would grind, snap and spark to a halt.</p>
+    <canvas id="heroCanvas" aria-label="Animated fiber spinning line"></canvas>
+    <div class="scrollcue">↓ <span data-i18n="hero_scroll">Scroll to explore the chemistry</span></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block" id="why">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="why_tag">The Job Description</div>
+    <h2 data-i18n="why_h">Four jobs, one tiny film</h2>
+    <p class="sub" data-i18n="why_sub">Applied at just 0.3–1.5% on weight of fiber (the “finish-on-yarn”), spin finish has to do four things at once while the yarn screams past at up to 6000 m/min.</p>
+    <div class="grid4">
+      <div class="jcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4d8dff" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></div>
+        <h3 data-i18n="why_1h">Lubrication</h3>
+        <p data-i18n="why_1p">Cuts fiber-to-metal and fiber-to-fiber friction so filaments glide over guides and rolls instead of fraying.</p>
+      </div>
+      <div class="jcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffce5c" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3 data-i18n="why_2h">Antistatic</h3>
+        <p data-i18n="why_2p">Bleeds off the triboelectric charge built up by high-speed guide contact, stopping the yarn from ballooning and wrapping.</p>
+      </div>
+      <div class="jcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34e0c4" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+        <h3 data-i18n="why_3h">Cohesion</h3>
+        <p data-i18n="why_3p">Bundles hundreds of individual filaments into one coherent thread for clean downstream drawing and texturing.</p>
+      </div>
+      <div class="jcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c08bff" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
+        <h3 data-i18n="why_4h">Protection</h3>
+        <p data-i18n="why_4p">Adds wetting, emulsion stability, corrosion inhibition and antimicrobial protection to the whole package.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="block" id="builder">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="b_tag">The Centerpiece</div>
+    <h2 data-i18n="b_h">⭐ Build your own formulation</h2>
+    <p class="sub" data-i18n="b_sub">Drag the sliders to balance the active components. They always total 100%. A formulation chemist’s rules engine grades your recipe live — or load a real-world preset.</p>
+    <div class="builder">
+      <div class="sliders">
+        <div class="srow">
+          <div class="lab"><span><span class="swatch" style="background:var(--lub)"></span><span data-i18n="b_lub">Lubricant / base oil</span></span><span class="pct" id="p-lub">65%</span></div>
+          <input type="range" id="s-lub" min="0" max="100" value="65" aria-label="Lubricant percent" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span><span class="swatch" style="background:var(--emu)"></span><span data-i18n="b_emu">Emulsifier / surfactant</span></span><span class="pct" id="p-emu">20%</span></div>
+          <input type="range" id="s-emu" min="0" max="100" value="20" aria-label="Emulsifier percent" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span><span class="swatch" style="background:var(--ast)"></span><span data-i18n="b_ast">Antistatic agent</span></span><span class="pct" id="p-ast">10%</span></div>
+          <input type="range" id="s-ast" min="0" max="100" value="10" aria-label="Antistat percent" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span><span class="swatch" style="background:var(--add)"></span><span data-i18n="b_add">Additives</span></span><span class="pct" id="p-add">5%</span></div>
+          <input type="range" id="s-add" min="0" max="100" value="5" aria-label="Additives percent" />
+        </div>
+        <div class="presets">
+          <span style="align-self:center;color:var(--muted);font-size:.82rem" data-i18n="b_load">Load preset:</span>
+          <button data-preset="poy">POY</button>
+          <button data-preset="fdy">FDY</button>
+          <button data-preset="staple" data-i18n="b_staple">Staple</button>
+        </div>
+      </div>
+      <div class="donutwrap">
+        <svg viewBox="0 0 120 120" id="donut" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#1b2433" stroke-width="18"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="var(--lub)" stroke-width="18" id="a-lub" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="var(--emu)" stroke-width="18" id="a-emu" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="var(--ast)" stroke-width="18" id="a-ast" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="var(--add)" stroke-width="18" id="a-add" transform="rotate(-90 60 60)"/>
+          <text x="60" y="56" text-anchor="middle" fill="#e8eef7" font-size="13" font-weight="800" id="donut-title">RECIPE</text>
+          <text x="60" y="72" text-anchor="middle" fill="#94a6c0" font-size="8" id="donut-sub">oil-in-water</text>
+        </svg>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="block" id="components">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="c_tag">Component Encyclopedia</div>
+    <h2 data-i18n="c_h">What’s actually in the bottle?</h2>
+    <p class="sub" data-i18n="c_sub">Click any family to open it up. Percentages are on an active (oil) basis — in use, the concentrate is often diluted in water to 5–25% before it ever touches the yarn.</p>
+    <div class="accord" id="accord"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="block" id="process">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="pr_tag">Manufacturing Flow</div>
+    <h2 data-i18n="pr_h">From drum of oil to coated yarn</h2>
+    <p class="sub" data-i18n="pr_sub">Click through the steps that turn raw oils and surfactants into a stable, QC-passed emulsion — and how it finally lands on the filament.</p>
+    <div class="pipe" id="pipe"></div>
+    <div class="pdetail">
+      <div>
+        <h3 id="pd-title"></h3>
+        <p id="pd-body"></p>
+      </div>
+      <canvas id="procCanvas" aria-label="Process step visual"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="block" id="demo">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="d_tag">Live Demonstration</div>
+    <h2 data-i18n="d_h">Finish ON vs. finish OFF</h2>
+    <p class="sub" data-i18n="d_sub">Run the yarn over the ceramic guide. Flip the finish off and watch friction and static spike toward the danger zone — exactly why no spinning mill runs dry.</p>
+    <div class="demo">
+      <canvas id="demoCanvas" aria-label="Yarn over guide animation"></canvas>
+      <div class="controls">
+        <div class="toggle">
+          <div class="switch on" id="finishSwitch" role="switch" aria-checked="true" tabindex="0"></div>
+          <div><strong id="finishState" data-i18n="d_on">Finish ON</strong></div>
+        </div>
+        <div class="srow">
+          <div class="lab"><span data-i18n="d_speed">Line speed</span><span class="pct" id="speedVal">3000 m/min</span></div>
+          <input type="range" id="speed" min="500" max="6000" step="100" value="3000" aria-label="Line speed" />
+        </div>
+        <div class="gauge">
+          <div class="glab"><span data-i18n="d_fric">Friction coefficient</span><span id="fricVal" class="qval">0.20</span></div>
+          <div class="gbar"><div class="gfill" id="fricFill" style="background:var(--good)"></div></div>
+        </div>
+        <div class="gauge">
+          <div class="glab"><span data-i18n="d_stat">Static charge</span><span id="statVal" class="qval">0.4 kV</span></div>
+          <div class="gbar"><div class="gfill" id="statFill" style="background:var(--good)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QC MINIGAME -->
+<section class="block" id="qc">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="q_tag">QC Bench</div>
+    <h2 data-i18n="q_h">Pass the batch — or reject it</h2>
+    <p class="sub" data-i18n="q_sub">Every batch is checked before it ships. Dial each property into its spec window and get all four lamps green to release the lot.</p>
+    <div class="qc">
+      <div class="qcpanel">
+        <div class="srow">
+          <div class="lab"><span data-i18n="q_ph">pH (spec 5.5–7.5)</span><span class="pct qval" id="ph-v">6.5</span></div>
+          <input type="range" id="ph" min="3" max="10" step="0.1" value="6.5" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span data-i18n="q_visc">Viscosity, cP (spec 20–60)</span><span class="pct qval" id="visc-v">40</span></div>
+          <input type="range" id="visc" min="5" max="120" step="1" value="40" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span data-i18n="q_foy">Finish-on-yarn % (spec 0.4–1.2)</span><span class="pct qval" id="foy-v">0.8</span></div>
+          <input type="range" id="foy" min="0" max="2.5" step="0.05" value="0.8" />
+        </div>
+        <div class="srow">
+          <div class="lab"><span data-i18n="q_part">Droplet size, µm (spec ≤ 0.5)</span><span class="pct qval" id="part-v">0.30</span></div>
+          <input type="range" id="part" min="0.05" max="2" step="0.05" value="0.3" />
+        </div>
+      </div>
+      <div>
+        <div class="qcpanel" style="margin-bottom:16px">
+          <div class="lamp"><span class="led" id="l-ph"></span><span data-i18n="q_ph_l">pH in spec</span></div>
+          <div class="lamp"><span class="led" id="l-visc"></span><span data-i18n="q_visc_l">Viscosity in spec</span></div>
+          <div class="lamp"><span class="led" id="l-foy"></span><span data-i18n="q_foy_l">Finish-on-yarn in spec</span></div>
+          <div class="lamp"><span class="led" id="l-part"></span><span data-i18n="q_part_l">Emulsion droplet size OK</span></div>
+        </div>
+        <div class="shipbox" id="shipbox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="block" id="quiz">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="z_tag">Knowledge Check</div>
+    <h2 data-i18n="z_h">Are you a finish expert?</h2>
+    <p class="sub" data-i18n="z_sub">Five quick questions. Instant feedback, no penalties for guessing.</p>
+    <div class="quiz" id="quizbox"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <h3 data-i18n="f_h">Glossary</h3>
+    <div class="gloss" id="gloss"></div>
+    <p class="foot-note" data-i18n="f_note">Educational, technically-grounded overview of fiber spin-finish chemistry and manufacturing. Component ranges are typical industry figures and vary by fiber type, supplier and process. Built as a self-contained interactive page — works fully offline.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   i18n DICTIONARY
+============================================================ */
+const STRINGS = {
+  en:{
+    brand:"Spin Finish Lab",
+    nav_why:"Why", nav_build:"Formulate", nav_comp:"Components", nav_proc:"Process", nav_demo:"Demo", nav_quiz:"Quiz",
+    hero_eyebrow:"Fiber Chemistry · Interactive",
+    hero_t1:"The Invisible Film That Makes",
+    hero_t2:"Synthetic Fibers Run",
+    hero_lede:"Spin finish is the multi-component lubricant emulsion applied to freshly spun filaments. A few grams per kilo — yet without it, modern fiber spinning would grind, snap and spark to a halt.",
+    hero_scroll:"Scroll to explore the chemistry",
+    why_tag:"The Job Description", why_h:"Four jobs, one tiny film",
+    why_sub:"Applied at just 0.3–1.5% on weight of fiber (the “finish-on-yarn”), spin finish must do four things at once while the yarn screams past at up to 6000 m/min.",
+    why_1h:"Lubrication", why_1p:"Cuts fiber-to-metal and fiber-to-fiber friction so filaments glide over guides and rolls instead of fraying.",
+    why_2h:"Antistatic", why_2p:"Bleeds off the triboelectric charge built up by high-speed guide contact, stopping the yarn from ballooning and wrapping.",
+    why_3h:"Cohesion", why_3p:"Bundles hundreds of individual filaments into one coherent thread for clean downstream drawing and texturing.",
+    why_4h:"Protection", why_4p:"Adds wetting, emulsion stability, corrosion inhibition and antimicrobial protection to the whole package.",
+    b_tag:"The Centerpiece", b_h:"⭐ Build your own formulation",
+    b_sub:"Drag the sliders to balance the active components. They always total 100%. A formulation chemist’s rules engine grades your recipe live — or load a real-world preset.",
+    b_lub:"Lubricant / base oil", b_emu:"Emulsifier / surfactant", b_ast:"Antistatic agent", b_add:"Additives",
+    b_load:"Load preset:", b_staple:"Staple",
+    c_tag:"Component Encyclopedia", c_h:"What’s actually in the bottle?",
+    c_sub:"Click any family to open it up. Percentages are on an active (oil) basis — in use, the concentrate is often diluted in water to 5–25% before it ever touches the yarn.",
+    pr_tag:"Manufacturing Flow", pr_h:"From drum of oil to coated yarn",
+    pr_sub:"Click through the steps that turn raw oils and surfactants into a stable, QC-passed emulsion — and how it finally lands on the filament.",
+    d_tag:"Live Demonstration", d_h:"Finish ON vs. finish OFF",
+    d_sub:"Run the yarn over the ceramic guide. Flip the finish off and watch friction and static spike toward the danger zone — exactly why no spinning mill runs dry.",
+    d_on:"Finish ON", d_off:"Finish OFF", d_speed:"Line speed", d_fric:"Friction coefficient", d_stat:"Static charge",
+    q_tag:"QC Bench", q_h:"Pass the batch — or reject it",
+    q_sub:"Every batch is checked before it ships. Dial each property into its spec window and get all four lamps green to release the lot.",
+    q_ph:"pH (spec 5.5–7.5)", q_visc:"Viscosity, cP (spec 20–60)", q_foy:"Finish-on-yarn % (spec 0.4–1.2)", q_part:"Droplet size, µm (spec ≤ 0.5)",
+    q_ph_l:"pH in spec", q_visc_l:"Viscosity in spec", q_foy_l:"Finish-on-yarn in spec", q_part_l:"Emulsion droplet size OK",
+    ship_pass:"✅ SHIP IT", ship_fail:"⛔ REJECT BATCH",
+    z_tag:"Knowledge Check", z_h:"Are you a finish expert?",
+    z_sub:"Five quick questions. Instant feedback, no penalties for guessing.",
+    z_score:"Score:", z_perfect:"🏆 Perfect — formulation chemist material!", z_good:"👍 Solid work.", z_try:"📚 Give the sections another read!",
+    f_h:"Glossary", f_note:"Educational, technically-grounded overview of fiber spin-finish chemistry and manufacturing. Component ranges are typical industry figures and vary by fiber type, supplier and process. Built as a self-contained interactive page — works fully offline.",
+    v_emu_low:"Too little emulsifier — the oil won’t stay dispersed. The emulsion will break and phase-separate in the tank.",
+    v_lub_low:"Lubricant too low — high fiber-to-metal friction. Filaments will fray and break at the guides.",
+    v_lub_high:"Lubricant very high — slippery but the emulsion is hard to stabilise and finish may smoke off at high temperature.",
+    v_ast_low:"Antistat too low — charge builds up, the yarn balloons and wraps the guides.",
+    v_ast_high:"Antistat very high — risk of corrosion and sticky deposits on rolls.",
+    v_add_high:"Additives dominating — that’s an unusual recipe; actives are crowded out.",
+    v_good:"Stable oil-in-water emulsion with good lubricity, antistatic protection and runnability. Ship-worthy!",
+  },
+  de:{
+    brand:"Spinnpräparations-Labor",
+    nav_why:"Wozu", nav_build:"Formulieren", nav_comp:"Komponenten", nav_proc:"Prozess", nav_demo:"Demo", nav_quiz:"Quiz",
+    hero_eyebrow:"Faserchemie · Interaktiv",
+    hero_t1:"Der unsichtbare Film, der",
+    hero_t2:"Synthesefasern laufen lässt",
+    hero_lede:"Spinnpräparation (Spinnavivage) ist die mehrkomponentige Schmieremulsion, die auf frisch gesponnene Filamente aufgebracht wird. Nur wenige Gramm pro Kilo — und doch käme ohne sie die moderne Faserspinnerei knirschend, reißend und funkend zum Stillstand.",
+    hero_scroll:"Scrolle und entdecke die Chemie",
+    why_tag:"Die Stellenbeschreibung", why_h:"Vier Aufgaben, ein winziger Film",
+    why_sub:"Mit nur 0,3–1,5 % bezogen auf das Fasergewicht (dem „Präparationsauftrag“) muss die Spinnpräparation vier Dinge gleichzeitig leisten, während das Garn mit bis zu 6000 m/min vorbeirast.",
+    why_1h:"Schmierung", why_1p:"Senkt die Faser-Metall- und Faser-Faser-Reibung, sodass Filamente über Führungen und Walzen gleiten, statt zu zerfasern.",
+    why_2h:"Antistatik", why_2p:"Leitet die durch Hochgeschwindigkeitskontakt erzeugte triboelektrische Aufladung ab und verhindert Ballonbildung und Umschlingen.",
+    why_3h:"Kohäsion", why_3p:"Bündelt hunderte Einzelfilamente zu einem zusammenhängenden Faden für sauberes Verstrecken und Texturieren.",
+    why_4h:"Schutz", why_4p:"Ergänzt Benetzung, Emulsionsstabilität, Korrosionsschutz und antimikrobiellen Schutz im Gesamtpaket.",
+    b_tag:"Das Herzstück", b_h:"⭐ Bau deine eigene Rezeptur",
+    b_sub:"Verschiebe die Regler, um die Aktivkomponenten auszubalancieren. Die Summe ist stets 100 %. Eine Regel-Engine bewertet deine Rezeptur live — oder lade ein reales Preset.",
+    b_lub:"Schmierstoff / Basisöl", b_emu:"Emulgator / Tensid", b_ast:"Antistatikum", b_add:"Additive",
+    b_load:"Preset laden:", b_staple:"Stapelfaser",
+    c_tag:"Komponenten-Enzyklopädie", c_h:"Was steckt eigentlich drin?",
+    c_sub:"Klicke auf eine Familie, um sie zu öffnen. Prozente sind auf Aktiv-(Öl-)Basis — im Einsatz wird das Konzentrat oft auf 5–25 % in Wasser verdünnt, bevor es das Garn berührt.",
+    pr_tag:"Herstellungsablauf", pr_h:"Vom Ölfass zum beschichteten Garn",
+    pr_sub:"Klicke dich durch die Schritte, die rohe Öle und Tenside in eine stabile, QS-geprüfte Emulsion verwandeln — und wie sie schließlich auf das Filament gelangt.",
+    d_tag:"Live-Demonstration", d_h:"Präparation EIN vs. AUS",
+    d_sub:"Lass das Garn über die Keramikführung laufen. Schalte die Präparation aus und sieh, wie Reibung und Statik in den Gefahrenbereich schießen — genau deshalb läuft keine Spinnerei trocken.",
+    d_on:"Präparation EIN", d_off:"Präparation AUS", d_speed:"Liniengeschwindigkeit", d_fric:"Reibungskoeffizient", d_stat:"Statische Aufladung",
+    q_tag:"QS-Prüfstand", q_h:"Charge freigeben — oder ablehnen",
+    q_sub:"Jede Charge wird vor dem Versand geprüft. Bring jede Eigenschaft in ihr Spezifikationsfenster und alle vier Lampen auf Grün, um das Los freizugeben.",
+    q_ph:"pH (Spez. 5,5–7,5)", q_visc:"Viskosität, cP (Spez. 20–60)", q_foy:"Präparationsauftrag % (Spez. 0,4–1,2)", q_part:"Tröpfchengröße, µm (Spez. ≤ 0,5)",
+    q_ph_l:"pH in Spezifikation", q_visc_l:"Viskosität in Spez.", q_foy_l:"Präparationsauftrag in Spez.", q_part_l:"Emulsions-Tröpfchengröße ok",
+    ship_pass:"✅ FREIGEBEN", ship_fail:"⛔ CHARGE ABLEHNEN",
+    z_tag:"Wissenstest", z_h:"Bist du ein Präparations-Profi?",
+    z_sub:"Fünf kurze Fragen. Sofortiges Feedback, kein Abzug fürs Raten.",
+    z_score:"Punkte:", z_perfect:"🏆 Perfekt — Material für Rezepturchemiker!", z_good:"👍 Solide Leistung.", z_try:"📚 Lies die Abschnitte nochmal!",
+    f_h:"Glossar", f_note:"Lehrreicher, technisch fundierter Überblick über Chemie und Herstellung von Faser-Spinnpräparationen. Komponentenbereiche sind typische Branchenwerte und variieren je nach Fasertyp, Lieferant und Prozess. Als eigenständige interaktive Seite gebaut — funktioniert vollständig offline.",
+    v_emu_low:"Zu wenig Emulgator — das Öl bleibt nicht dispergiert. Die Emulsion bricht und trennt sich im Tank.",
+    v_lub_low:"Zu wenig Schmierstoff — hohe Faser-Metall-Reibung. Filamente zerfasern und reißen an den Führungen.",
+    v_lub_high:"Sehr viel Schmierstoff — glatt, aber die Emulsion ist schwer zu stabilisieren und kann bei Hitze verdampfen/rauchen.",
+    v_ast_low:"Zu wenig Antistatikum — Aufladung steigt, das Garn bildet Ballons und umschlingt die Führungen.",
+    v_ast_high:"Sehr viel Antistatikum — Risiko von Korrosion und klebrigen Ablagerungen auf Walzen.",
+    v_add_high:"Additive dominieren — eine ungewöhnliche Rezeptur; die Aktivstoffe werden verdrängt.",
+    v_good:"Stabile Öl-in-Wasser-Emulsion mit guter Schmierfähigkeit, Antistatikschutz und Laufverhalten. Freigabefähig!",
+  }
+};
+
+/* CONTENT DATA (per language) */
+const DATA = {
+  components:{
+    en:[
+      {k:"lub",color:"var(--lub)",name:"Lubricants / base oils",rng:"~50–80%",
+       body:"The heart of the film. A low-friction liquid layer that separates the filament from hot metal guides and from neighbouring filaments. <strong>Mineral oils</strong> are cheap and stable; <strong>synthetic esters</strong> (TMP and pentaerythritol esters) give cleaner thermal behaviour and lower smoke; <strong>polyalkylene glycols (PAG)</strong> are water-soluble and good for high-temperature texturing.",
+       chips:["Mineral oil","TMP esters","Pentaerythritol esters","PAG"]},
+      {k:"emu",color:"var(--emu)",name:"Emulsifiers / surfactants",rng:"~15–25%",
+       body:"Without these, oil and water never mix. <strong>Nonionic surfactants</strong> — ethoxylated fatty alcohols and acids, POE-sorbitan esters — wrap each oil droplet so the concentrate inverts into a stable oil-in-water emulsion when diluted. The right HLB balance keeps droplets sub-micron and the tank from separating.",
+       chips:["Ethoxylated fatty alcohols","POE-sorbitan esters","Nonionic, HLB-tuned"]},
+      {k:"ast",color:"var(--ast)",name:"Antistatic agents",rng:"~5–15%",
+       body:"Synthetic fibers are excellent insulators, so friction charges them like a balloon on hair. <strong>Anionic alkyl phosphate ester salts</strong> (potassium neutralised) are the workhorse — they hold moisture and provide an ionic conduction path that drains charge to ground. Some recipes use quaternary ammonium types.",
+       chips:["K-alkyl phosphate esters","Quaternary ammonium","Ionic conduction"]},
+      {k:"add",color:"var(--add)",name:"Additives / auxiliaries",rng:"~1–5%",
+       body:"The supporting cast. <strong>Antioxidants</strong> stop the oil oxidising on hot rolls; <strong>biocides</strong> keep the water-based emulsion from spoiling; <strong>corrosion inhibitors</strong> protect machinery; plus pH buffers, antifoam and wetting agents fine-tune the package.",
+       chips:["Antioxidants","Biocides","Corrosion inhibitors","Antifoam","pH buffers"]},
+    ],
+    de:[
+      {k:"lub",color:"var(--lub)",name:"Schmierstoffe / Basisöle",rng:"~50–80%",
+       body:"Das Herz des Films. Eine reibungsarme Flüssigschicht, die das Filament von heißen Metallführungen und von Nachbarfilamenten trennt. <strong>Mineralöle</strong> sind günstig und stabil; <strong>synthetische Ester</strong> (TMP- und Pentaerythritester) zeigen sauberes Thermalverhalten und weniger Rauch; <strong>Polyalkylenglykole (PAG)</strong> sind wasserlöslich und gut fürs Hochtemperatur-Texturieren.",
+       chips:["Mineralöl","TMP-Ester","Pentaerythritester","PAG"]},
+      {k:"emu",color:"var(--emu)",name:"Emulgatoren / Tenside",rng:"~15–25%",
+       body:"Ohne sie mischen sich Öl und Wasser nie. <strong>Nichtionische Tenside</strong> — ethoxylierte Fettalkohole und -säuren, POE-Sorbitanester — umhüllen jedes Öltröpfchen, sodass das Konzentrat beim Verdünnen zu einer stabilen Öl-in-Wasser-Emulsion invertiert. Die richtige HLB-Balance hält die Tröpfchen submikron und den Tank stabil.",
+       chips:["Ethoxylierte Fettalkohole","POE-Sorbitanester","Nichtionisch, HLB-abgestimmt"]},
+      {k:"ast",color:"var(--ast)",name:"Antistatika",rng:"~5–15%",
+       body:"Synthesefasern sind hervorragende Isolatoren, also lädt Reibung sie auf wie einen Luftballon an Haaren. <strong>Anionische Alkylphosphatester-Salze</strong> (kaliumneutralisiert) sind der Standard — sie binden Feuchte und bieten einen ionischen Leitpfad, der Ladung zur Erde ableitet. Manche Rezepturen nutzen quartäre Ammoniumtypen.",
+       chips:["K-Alkylphosphatester","Quartäres Ammonium","Ionische Leitung"]},
+      {k:"add",color:"var(--add)",name:"Additive / Hilfsstoffe",rng:"~1–5%",
+       body:"Die Nebendarsteller. <strong>Antioxidantien</strong> verhindern Öloxidation auf heißen Walzen; <strong>Biozide</strong> bewahren die wasserbasierte Emulsion vor Verderb; <strong>Korrosionsinhibitoren</strong> schützen die Maschinen; dazu pH-Puffer, Entschäumer und Netzmittel zum Feinabstimmen.",
+       chips:["Antioxidantien","Biozide","Korrosionsinhibitoren","Entschäumer","pH-Puffer"]},
+    ]
+  },
+  pipeline:{
+    en:[
+      {n:"01",nm:"Raw-material QC",title:"Incoming inspection",body:"Each base oil, surfactant and antistat is checked for purity, water content, acid value and colour before it enters the process. Out-of-spec raw materials are quarantined — every later property traces back to here.",viz:"qc"},
+      {n:"02",nm:"Blending",title:"Hot, controlled blending",body:"Base oils and emulsifiers are charged into a jacketed, agitated vessel and warmed (typically 40–70 °C) to dissolve everything into one clear, homogeneous oil phase. Agitation speed and temperature are tightly controlled.",viz:"blend"},
+      {n:"03",nm:"Add actives",title:"Antistats & additives",body:"Antistatic phosphate esters, antioxidants, biocides and pH buffers are metered in. Order of addition matters — actives are added once the oil phase is uniform to avoid local over-concentration.",viz:"drip"},
+      {n:"04",nm:"Emulsify",title:"Emulsification & phase inversion",body:"Water is added slowly under shear. The mixture passes through a phase inversion from water-in-oil to a fine oil-in-water emulsion. High shear (or a homogeniser) drives droplets below ~0.5 µm for long-term stability.",viz:"emul"},
+      {n:"05",nm:"QC & pack",title:"Final QC & packaging",body:"pH, viscosity, % active, droplet size, emulsion stability and friction/static performance are verified against spec, then the concentrate is drummed, IBC-filled or tankered out.",viz:"pack"},
+      {n:"06",nm:"Application",title:"Application to the yarn",body:"At the spinning machine a precision metering pump feeds the (often diluted) finish to a kiss-roll, slotted ceramic or tube applicator. It deposits an even film at 0.3–1.5% finish-on-yarn before drawing, texturing and winding.",viz:"apply"},
+    ],
+    de:[
+      {n:"01",nm:"Rohstoff-QS",title:"Wareneingangsprüfung",body:"Jedes Basisöl, Tensid und Antistatikum wird auf Reinheit, Wassergehalt, Säurezahl und Farbe geprüft, bevor es in den Prozess geht. Out-of-Spec-Rohstoffe werden gesperrt — jede spätere Eigenschaft führt hierher zurück.",viz:"qc"},
+      {n:"02",nm:"Mischen",title:"Heißes, kontrolliertes Mischen",body:"Basisöle und Emulgatoren werden in einen beheizten, gerührten Behälter gegeben und erwärmt (typisch 40–70 °C), bis alles zu einer klaren, homogenen Ölphase gelöst ist. Rührdrehzahl und Temperatur werden eng geregelt.",viz:"blend"},
+      {n:"03",nm:"Aktivstoffe",title:"Antistatika & Additive",body:"Antistatische Phosphatester, Antioxidantien, Biozide und pH-Puffer werden zudosiert. Die Reihenfolge zählt — Aktivstoffe kommen erst hinzu, wenn die Ölphase einheitlich ist, um lokale Überkonzentration zu vermeiden.",viz:"drip"},
+      {n:"04",nm:"Emulgieren",title:"Emulgierung & Phaseninversion",body:"Wasser wird langsam unter Scherung zugegeben. Die Mischung durchläuft eine Phaseninversion von Wasser-in-Öl zu einer feinen Öl-in-Wasser-Emulsion. Hohe Scherung (oder ein Homogenisator) treibt die Tröpfchen unter ~0,5 µm für Langzeitstabilität.",viz:"emul"},
+      {n:"05",nm:"QS & Abfüllen",title:"End-QS & Verpackung",body:"pH, Viskosität, Aktivgehalt, Tröpfchengröße, Emulsionsstabilität und Reibungs-/Statikverhalten werden gegen die Spezifikation geprüft, dann wird das Konzentrat in Fässer, IBC oder Tankwagen gefüllt.",viz:"pack"},
+      {n:"06",nm:"Auftrag",title:"Auftrag auf das Garn",body:"An der Spinnmaschine fördert eine Präzisions-Dosierpumpe die (oft verdünnte) Präparation zu einer Tauchwalze, geschlitzten Keramik- oder Rohrführung. Sie legt einen gleichmäßigen Film mit 0,3–1,5 % Auftrag an, vor Verstrecken, Texturieren und Aufwickeln.",viz:"apply"},
+    ]
+  },
+  quiz:{
+    en:[
+      {q:"At roughly what level is spin finish applied to yarn?",o:["10–20% on weight of fiber","0.3–1.5% on weight of fiber","Exactly 50/50 with water","It is not measured"],a:1},
+      {q:"Which component makes oil and water form a stable emulsion?",o:["Antioxidant","Mineral oil","Emulsifier / surfactant","Biocide"],a:2},
+      {q:"What does the antistatic agent prevent?",o:["Microbial growth","Triboelectric charge buildup","Oil oxidation","Foaming"],a:1},
+      {q:"‘Phase inversion’ during manufacturing refers to:",o:["Switching from liquid to solid","Going from water-in-oil to oil-in-water","Reversing the pump direction","Cooling below freezing"],a:1},
+      {q:"Why must emulsion droplets be kept small (≤ ~0.5 µm)?",o:["To change the colour","For long-term stability against separation","To increase viscosity to 200 cP","To make it flammable"],a:1},
+    ],
+    de:[
+      {q:"In welcher Größenordnung wird Spinnpräparation auf Garn aufgetragen?",o:["10–20 % bezogen aufs Fasergewicht","0,3–1,5 % bezogen aufs Fasergewicht","Genau 50/50 mit Wasser","Wird nicht gemessen"],a:1},
+      {q:"Welche Komponente lässt Öl und Wasser eine stabile Emulsion bilden?",o:["Antioxidans","Mineralöl","Emulgator / Tensid","Biozid"],a:2},
+      {q:"Was verhindert das Antistatikum?",o:["Mikrobielles Wachstum","Triboelektrische Aufladung","Öloxidation","Schaumbildung"],a:1},
+      {q:"„Phaseninversion“ in der Herstellung bedeutet:",o:["Wechsel von flüssig zu fest","Übergang von Wasser-in-Öl zu Öl-in-Wasser","Umkehr der Pumprichtung","Abkühlen unter den Gefrierpunkt"],a:1},
+      {q:"Warum müssen Emulsionströpfchen klein bleiben (≤ ~0,5 µm)?",o:["Um die Farbe zu ändern","Für Langzeitstabilität gegen Entmischung","Um die Viskosität auf 200 cP zu erhöhen","Um sie entflammbar zu machen"],a:1},
+    ]
+  },
+  glossary:{
+    en:[
+      ["FOY / OPU","Finish-on-yarn / oil pick-up — mass of finish per mass of fiber, as %."],
+      ["F/M & F/F","Fiber-to-metal and fiber-to-fiber friction coefficients."],
+      ["POY","Partially oriented yarn — high-speed melt-spun feedstock for texturing."],
+      ["FDY","Fully drawn yarn — spun and drawn in one continuous step."],
+      ["Phase inversion","The flip from a water-in-oil to an oil-in-water emulsion during emulsification."],
+      ["HLB","Hydrophilic-lipophilic balance — guides emulsifier selection."],
+    ],
+    de:[
+      ["FOY / OPU","Präparationsauftrag — Masse Präparation pro Masse Faser, in %."],
+      ["F/M & F/F","Faser-Metall- und Faser-Faser-Reibungskoeffizienten."],
+      ["POY","Teilverstrecktes Garn — schnellgesponnenes Vormaterial zum Texturieren."],
+      ["FDY","Vollverstrecktes Garn — gesponnen und verstreckt in einem Schritt."],
+      ["Phaseninversion","Der Umschlag von Wasser-in-Öl zu Öl-in-Wasser bei der Emulgierung."],
+      ["HLB","Hydrophil-lipophil-Balance — Leitgröße für die Emulgatorwahl."],
+    ]
+  }
+};
+
+/* ============================================================
+   LANGUAGE
+============================================================ */
+let LANG = (function(){
+  try{ const s=localStorage.getItem("sf-lang"); if(s) return s; }catch(e){}
+  return (navigator.language||"en").toLowerCase().startsWith("de") ? "de":"en";
+})();
+
+function t(key){ return (STRINGS[LANG] && STRINGS[LANG][key]) || STRINGS.en[key] || key; }
+
+function applyStaticI18n(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n");
+    if(STRINGS[LANG][k]!==undefined) el.textContent=STRINGS[LANG][k];
+  });
+  document.documentElement.lang=LANG;
+  document.getElementById("lang-en").classList.toggle("on",LANG==="en");
+  document.getElementById("lang-de").classList.toggle("on",LANG==="de");
+  document.getElementById("lang-en").setAttribute("aria-pressed",LANG==="en");
+  document.getElementById("lang-de").setAttribute("aria-pressed",LANG==="de");
+}
+
+function setLang(l){
+  LANG=l;
+  try{ localStorage.setItem("sf-lang",l); }catch(e){}
+  applyStaticI18n();
+  renderComponents();
+  renderPipeline(activePipe);
+  renderQuiz();
+  renderGlossary();
+  updateVerdict();
+  updateDemoLabels();
+  updateShip();
+}
+
+document.getElementById("lang-en").onclick=()=>setLang("en");
+document.getElementById("lang-de").onclick=()=>setLang("de");
+
+/* ============================================================
+   HERO CANVAS — spinning line
+============================================================ */
+(function(){
+  const cv=document.getElementById("heroCanvas"); const ctx=cv.getContext("2d");
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ const r=cv.getBoundingClientRect(); cv.width=r.width*devicePixelRatio; cv.height=r.height*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size(); addEventListener("resize",size);
+  let off=0;
+  const N=7;
+  // quadratic Bézier point helper
+  function qpt(x0,y0,x1,y1,x2,y2,t){
+    const u=1-t;
+    return {x:u*u*x0+2*u*t*x1+t*t*x2, y:u*u*y0+2*u*t*y1+t*t*y2};
+  }
+  function frame(){
+    const w=cv.width/devicePixelRatio, h=cv.height/devicePixelRatio;
+    ctx.clearRect(0,0,w,h);
+    const cy=h*0.46;                 // main production line height
+    const sx=78;                     // spinneret right edge
+    const rollX=w*0.52, rollY=cy+34; // finish roll dips below the line
+    const rollTop=rollY-30;
+    const wx=w-82, wy=cy;            // winder
+    const spread=26;
+
+    // filaments: spinneret -> over finish roll -> winder
+    for(let i=0;i<N;i++){
+      const tt=(i/(N-1))-0.5;        // -0.5..0.5
+      const y0=cy+tt*spread;
+      const wy2=wy+tt*10;
+      const g=ctx.createLinearGradient(sx,0,wx,0);
+      g.addColorStop(0,"#4d8dff"); g.addColorStop(.5,"#34e0c4"); g.addColorStop(1,"#c08bff");
+      ctx.strokeStyle=g; ctx.globalAlpha=.5; ctx.lineWidth=1.4;
+      ctx.beginPath();
+      ctx.moveTo(sx,y0);
+      ctx.quadraticCurveTo((sx+rollX)/2,y0-4,rollX,rollTop);
+      ctx.quadraticCurveTo((rollX+wx)/2,wy2-4,wx,wy2);
+      ctx.stroke(); ctx.globalAlpha=1;
+    }
+    // glistening finish droplets travelling from roll -> winder
+    for(let i=0;i<N;i++){
+      const tt=(i/(N-1))-0.5;
+      const wy2=wy+tt*10;
+      const prog=((off*0.9+i*34)%200)/200;
+      const p=qpt(rollX,rollTop,(rollX+wx)/2,wy2-4,wx,wy2,prog);
+      ctx.beginPath(); ctx.arc(p.x,p.y,2.3,0,7); ctx.fillStyle="#9defff";
+      ctx.shadowColor="#34e0c4"; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+    }
+
+    // spinneret block (left), vertically centred on the line
+    ctx.fillStyle="#1b2433"; ctx.strokeStyle="#34e0c4"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.roundRect(14,cy-24,64,48,9); ctx.fill(); ctx.stroke();
+    // extrusion holes
+    ctx.fillStyle="#34e0c4";
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){ ctx.beginPath(); ctx.arc(34+c*12,cy-12+r*12,1.6,0,7); ctx.fill(); }
+    ctx.font="bold 9px monospace"; ctx.textAlign="center";
+    ctx.fillText("SPINNERET",46,cy-32);
+
+    // finish bath (under the roll)
+    ctx.fillStyle="rgba(52,224,196,.16)"; ctx.beginPath(); ctx.roundRect(rollX-34,rollY+14,68,16,4); ctx.fill();
+    ctx.strokeStyle="#34e0c4"; ctx.lineWidth=1; ctx.stroke();
+    // finish roll body
+    ctx.beginPath(); ctx.arc(rollX,rollY,28,0,7); ctx.fillStyle="#10151f"; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle="#ffce5c"; ctx.stroke();
+    ctx.save(); ctx.translate(rollX,rollY); ctx.rotate(off/16);
+    ctx.strokeStyle="#5a4a1e"; ctx.lineWidth=2;
+    for(let k=0;k<6;k++){ ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,24); ctx.stroke(); ctx.rotate(Math.PI/3);} ctx.restore();
+    ctx.fillStyle="#ffce5c"; ctx.font="bold 9px monospace"; ctx.fillText("FINISH ROLL",rollX,rollY+46);
+
+    // winder (right)
+    ctx.save(); ctx.translate(wx,wy); ctx.rotate(-off/12);
+    ctx.beginPath(); ctx.arc(0,0,30,0,7); ctx.fillStyle="#1b2433"; ctx.fill();
+    ctx.strokeStyle="#4d8dff"; ctx.lineWidth=3; ctx.stroke();
+    ctx.strokeStyle="#2a3850"; ctx.lineWidth=1.5;
+    for(let k=0;k<9;k++){ ctx.beginPath(); ctx.arc(0,0,7+k*2.4,0,7); ctx.stroke(); } ctx.restore();
+    ctx.fillStyle="#4d8dff"; ctx.font="bold 9px monospace"; ctx.fillText("WINDER",wx,wy+46);
+
+    off+=reduce?0:2.2;
+    requestAnimationFrame(frame);
+  }
+  if(!ctx.roundRect){ ctx.roundRect=function(x,y,w,h,r){this.beginPath();this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}
+  frame();
+})();
+
+/* ============================================================
+   FORMULATION BUILDER
+============================================================ */
+const sliders={lub:document.getElementById("s-lub"),emu:document.getElementById("s-emu"),ast:document.getElementById("s-ast"),add:document.getElementById("s-add")};
+const pcts={lub:document.getElementById("p-lub"),emu:document.getElementById("p-emu"),ast:document.getElementById("p-ast"),add:document.getElementById("p-add")};
+const arcs={lub:document.getElementById("a-lub"),emu:document.getElementById("a-emu"),ast:document.getElementById("a-ast"),add:document.getElementById("a-add")};
+const C=2*Math.PI*48;
+let vals={lub:65,emu:20,ast:10,add:5};
+
+function normalize(changedKey){
+  // keep total 100 by scaling the others proportionally
+  const keys=["lub","emu","ast","add"];
+  const others=keys.filter(k=>k!==changedKey);
+  const changed=Math.min(100,Math.max(0,+sliders[changedKey].value));
+  const remain=100-changed;
+  const sumOthers=others.reduce((s,k)=>s+vals[k],0);
+  if(sumOthers<=0){
+    others.forEach(k=>vals[k]=remain/others.length);
+  } else {
+    others.forEach(k=>vals[k]=vals[k]/sumOthers*remain);
+  }
+  vals[changedKey]=changed;
+  syncUI();
+}
+function syncUI(){
+  let offset=0;
+  ["lub","emu","ast","add"].forEach(k=>{
+    const v=Math.round(vals[k]);
+    pcts[k].textContent=v+"%";
+    sliders[k].value=Math.round(vals[k]);
+    const len=vals[k]/100*C;
+    arcs[k].setAttribute("stroke-dasharray",`${len} ${C-len}`);
+    arcs[k].setAttribute("stroke-dashoffset",-offset);
+    offset+=len;
+  });
+  updateVerdict();
+}
+function updateVerdict(){
+  const el=document.getElementById("verdict");
+  const v=vals; let msg, cls;
+  if(v.emu<12){ msg=t("v_emu_low"); cls="warn"; }
+  else if(v.lub<45){ msg=t("v_lub_low"); cls="warn"; }
+  else if(v.lub>82){ msg=t("v_lub_high"); cls="warn"; }
+  else if(v.ast<5){ msg=t("v_ast_low"); cls="warn"; }
+  else if(v.ast>18){ msg=t("v_ast_high"); cls="warn"; }
+  else if(v.add>12){ msg=t("v_add_high"); cls="warn"; }
+  else { msg=t("v_good"); cls="good"; }
+  el.textContent=(cls==="good"?"✅ ":"⚠️ ")+msg;
+  el.className="verdict "+cls;
+}
+Object.keys(sliders).forEach(k=>{ sliders[k].addEventListener("input",()=>normalize(k)); });
+document.querySelectorAll("[data-preset]").forEach(b=>{
+  b.onclick=()=>{
+    const p=b.getAttribute("data-preset");
+    const presets={poy:{lub:62,emu:22,ast:11,add:5},fdy:{lub:70,emu:18,ast:8,add:4},staple:{lub:55,emu:24,ast:14,add:7}};
+    vals={...presets[p]}; syncUI();
+  };
+});
+syncUI();
+
+/* ============================================================
+   COMPONENT ENCYCLOPEDIA
+============================================================ */
+function renderComponents(){
+  const root=document.getElementById("accord");
+  root.innerHTML="";
+  DATA.components[LANG].forEach((c,i)=>{
+    const div=document.createElement("div");
+    div.className="acc"+(i===0?" open":"");
+    div.innerHTML=`
+      <div class="head">
+        <span class="bar3" style="background:${c.color}"></span>
+        <span class="htxt"><h3>${c.name}</h3><span class="rng">${c.rng}</span></span>
+        <span class="chev">▼</span>
+      </div>
+      <div class="body"><div class="pad">${c.body}<div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join("")}</div></div></div>`;
+    div.querySelector(".head").onclick=()=>div.classList.toggle("open");
+    root.appendChild(div);
+  });
+}
+
+/* ============================================================
+   PROCESS PIPELINE
+============================================================ */
+let activePipe=0;
+let procAnim=null;
+function renderPipeline(active){
+  activePipe=active;
+  const pipe=document.getElementById("pipe");
+  const steps=DATA.pipeline[LANG];
+  pipe.innerHTML="";
+  steps.forEach((s,i)=>{
+    const d=document.createElement("div");
+    d.className="pstep"+(i===active?" active":"");
+    d.innerHTML=`<div class="num">${s.n}</div><div class="nm">${s.nm}</div>`;
+    d.onclick=()=>renderPipeline(i);
+    pipe.appendChild(d);
+  });
+  const s=steps[active];
+  document.getElementById("pd-title").textContent=s.title;
+  document.getElementById("pd-body").textContent=s.body;
+  startProcViz(s.viz);
+}
+function startProcViz(kind){
+  const cv=document.getElementById("procCanvas"); const ctx=cv.getContext("2d");
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ const r=cv.getBoundingClientRect(); cv.width=r.width*devicePixelRatio; cv.height=r.height*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size();
+  if(procAnim) cancelAnimationFrame(procAnim);
+  let f=0;
+  // particles for emulsion
+  let drops=[];
+  for(let i=0;i<26;i++) drops.push({x:Math.random(),y:Math.random(),r:2+Math.random()*7,vx:(Math.random()-.5)*.004,vy:(Math.random()-.5)*.004});
+  function draw(){
+    const w=cv.width/devicePixelRatio,h=cv.height/devicePixelRatio;
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    if(kind==="blend"){
+      // beaker with swirling vortex
+      ctx.strokeStyle="#34e0c4"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.roundRect(w/2-50,30,100,h-60,8); ctx.stroke();
+      ctx.fillStyle="rgba(77,141,255,.25)"; ctx.beginPath(); ctx.roundRect(w/2-48,h*0.4,96,h*0.55,6); ctx.fill();
+      for(let k=0;k<5;k++){ const a=f/20+k*1.25; const rr=10+k*7;
+        ctx.beginPath(); ctx.arc(w/2+Math.sin(a)*4, h*0.65, rr, 0, 7); ctx.strokeStyle="rgba(52,224,196,"+(.5-k*.08)+")"; ctx.lineWidth=2; ctx.stroke(); }
+      // impeller
+      ctx.save(); ctx.translate(w/2,h*0.65); ctx.rotate(f/9); ctx.strokeStyle="#ffce5c"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(0,-h*0.3); ctx.lineTo(0,0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-14,0); ctx.lineTo(14,0); ctx.stroke(); ctx.restore();
+    } else if(kind==="emul"){
+      // oil droplets dispersing in water
+      drops.forEach(d=>{ d.x+=d.vx; d.y+=d.vy; if(d.x<.05||d.x>.95)d.vx*=-1; if(d.y<.05||d.y>.95)d.vy*=-1;
+        const g=ctx.createRadialGradient(d.x*w,d.y*h,1,d.x*w,d.y*h,d.r); g.addColorStop(0,"#9defff"); g.addColorStop(1,"#34e0c4");
+        ctx.beginPath(); ctx.arc(d.x*w,d.y*h,d.r,0,7); ctx.fillStyle=g; ctx.globalAlpha=.8; ctx.fill(); ctx.globalAlpha=1;
+        // shrink over time toward fine emulsion
+        if(f%3===0 && d.r>2.2) d.r-=0.02;
+      });
+      ctx.fillStyle="#94a6c0"; ctx.font="9px monospace"; ctx.textAlign="center";
+      ctx.fillText("oil-in-water · droplets → sub-micron", w/2, h-10);
+    } else if(kind==="drip"){
+      // droplets falling into vessel
+      ctx.strokeStyle="#34e0c4"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(w/2-45,h*0.45,90,h*0.45,6); ctx.stroke();
+      ctx.fillStyle="rgba(192,139,255,.25)"; ctx.beginPath(); ctx.roundRect(w/2-43,h*0.55,86,h*0.33,4); ctx.fill();
+      for(let k=0;k<4;k++){ const yy=((f*2+k*40)%(h*0.45)); ctx.beginPath(); ctx.arc(w/2-30+k*20, 20+yy, 3,0,7); ctx.fillStyle="#c08bff"; ctx.fill(); }
+    } else if(kind==="qc"){
+      // checklist ticks
+      ["✓","✓","…"].forEach((s,i)=>{ const yy=40+i*46;
+        ctx.strokeStyle="#26334a"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(w/2-70,yy,140,32,8); ctx.stroke();
+        const lit=(f/40)%3 > i;
+        ctx.fillStyle=lit?"#48d597":"#26334a"; ctx.beginPath(); ctx.arc(w/2-52,yy+16,8,0,7); ctx.fill();
+        ctx.fillStyle="#94a6c0"; ctx.font="11px monospace"; ctx.textAlign="left"; ctx.fillText(["purity","water","acid value"][i], w/2-34, yy+20);
+      });
+    } else if(kind==="pack"){
+      // drums filling
+      for(let k=0;k<3;k++){ const x=w/2-70+k*55; const fill=Math.min(1,((f/30)+k*0.4)%1.6);
+        ctx.strokeStyle="#4d8dff"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(x-18,40,36,h-90,6); ctx.stroke();
+        ctx.fillStyle="rgba(52,224,196,.35)"; const fh=(h-94)*Math.min(1,fill); ctx.beginPath(); ctx.roundRect(x-16,40+(h-94)-fh+2,32,fh,4); ctx.fill();
+      }
+      ctx.fillStyle="#94a6c0"; ctx.font="9px monospace"; ctx.textAlign="center"; ctx.fillText("drum / IBC / tanker", w/2, h-14);
+    } else if(kind==="apply"){
+      // yarn over kiss roll picking up film
+      ctx.strokeStyle="#4d8dff"; ctx.lineWidth=2; ctx.globalAlpha=.7;
+      for(let i=0;i<5;i++){ const yy=50+i*5; ctx.beginPath(); ctx.moveTo(0,yy); ctx.quadraticCurveTo(w/2,yy+60,w,yy); ctx.stroke(); } ctx.globalAlpha=1;
+      ctx.beginPath(); ctx.arc(w/2,h*0.75,28,0,7); ctx.fillStyle="#10151f"; ctx.fill(); ctx.strokeStyle="#ffce5c"; ctx.lineWidth=3; ctx.stroke();
+      ctx.save(); ctx.translate(w/2,h*0.75); ctx.rotate(f/8); ctx.strokeStyle="#5a4a1e"; ctx.lineWidth=2; for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,24);ctx.stroke();ctx.rotate(Math.PI/3);} ctx.restore();
+      const px=((f*3)%w); ctx.beginPath(); ctx.arc(px,52+Math.sin(px/40)*4,3,0,7); ctx.fillStyle="#9defff"; ctx.shadowColor="#34e0c4"; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+    }
+    ctx.restore();
+    f+=reduce?0:1;
+    procAnim=requestAnimationFrame(draw);
+  }
+  if(!ctx.roundRect){ ctx.roundRect=function(x,y,w,h,r){this.beginPath();this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}
+  draw();
+}
+
+/* ============================================================
+   DEMO — friction & static
+============================================================ */
+(function(){
+  const cv=document.getElementById("demoCanvas"); const ctx=cv.getContext("2d");
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sw=document.getElementById("finishSwitch");
+  const speedEl=document.getElementById("speed");
+  let finishOn=true, t0=0;
+  function size(){ const r=cv.getBoundingClientRect(); cv.width=r.width*devicePixelRatio; cv.height=r.height*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size(); addEventListener("resize",size);
+  function toggle(){ finishOn=!finishOn; sw.classList.toggle("on",finishOn); sw.setAttribute("aria-checked",finishOn); updateDemoLabels(); }
+  sw.onclick=toggle;
+  sw.onkeydown=e=>{ if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle();} };
+  window.updateDemoLabels=function(){ document.getElementById("finishState").textContent= finishOn?t("d_on"):t("d_off"); };
+  function metrics(){
+    const speed=+speedEl.value;
+    const sp=(speed-500)/5500; // 0..1
+    let fric = finishOn ? 0.16+sp*0.10 : 0.34+sp*0.40;
+    let stat = finishOn ? 0.3+sp*1.5  : 2.5+sp*9.5;
+    return {fric,stat,sp,speed};
+  }
+  function update(){
+    const m=metrics();
+    document.getElementById("speedVal").textContent=m.speed+" m/min";
+    document.getElementById("fricVal").textContent=m.fric.toFixed(2);
+    document.getElementById("statVal").textContent=m.stat.toFixed(1)+" kV";
+    const fp=Math.min(100,m.fric/0.8*100), spp=Math.min(100,m.stat/12*100);
+    const ff=document.getElementById("fricFill"), sf=document.getElementById("statFill");
+    ff.style.width=fp+"%"; sf.style.width=spp+"%";
+    ff.style.background = fp>60?"var(--bad)":fp>38?"var(--warn)":"var(--good)";
+    sf.style.background = spp>60?"var(--bad)":spp>38?"var(--warn)":"var(--good)";
+  }
+  speedEl.addEventListener("input",update);
+  function frame(){
+    const w=cv.width/devicePixelRatio,h=cv.height/devicePixelRatio;
+    const m=metrics();
+    ctx.clearRect(0,0,w,h);
+    const gy=h*0.5, gx=w*0.5;
+    // guide pin
+    ctx.beginPath(); ctx.arc(gx,gy,22,0,7); ctx.fillStyle="#1b2433"; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle="#94a6c0"; ctx.stroke();
+    // yarn wrapping over the pin (entry from left-top, exit right-down)
+    ctx.beginPath();
+    ctx.moveTo(0,h*0.25);
+    ctx.lineTo(gx-22,gy-16);
+    ctx.arc(gx,gy,22,Math.PI*1.25,Math.PI*0.25,false);
+    ctx.lineTo(w,h*0.78);
+    const jitter=finishOn?0:Math.sin(t0/3)* (m.sp*6);
+    ctx.lineWidth=3.5+(finishOn?0:1.5);
+    ctx.strokeStyle=finishOn? "#34e0c4" : "#ff7a59";
+    ctx.shadowColor=finishOn?"#34e0c4":"#ff5d6c"; ctx.shadowBlur=finishOn?6:10;
+    ctx.stroke(); ctx.shadowBlur=0;
+    // direction dashes moving
+    const dashOff=(t0*(2+m.sp*8))% 26;
+    ctx.setLineDash([7,19]); ctx.lineDashOffset=-dashOff;
+    ctx.beginPath(); ctx.moveTo(0,h*0.25); ctx.lineTo(gx-22,gy-16);
+    ctx.arc(gx,gy,22,Math.PI*1.25,Math.PI*0.25,false); ctx.lineTo(w,h*0.78);
+    ctx.strokeStyle="#fff"; ctx.globalAlpha=.7; ctx.lineWidth=2; ctx.stroke(); ctx.globalAlpha=1; ctx.setLineDash([]);
+    // sparks if static high & finish off
+    if(!finishOn){
+      const n=Math.round(m.stat); for(let i=0;i<n;i++){
+        const a=Math.random()*7, rr=24+Math.random()*16;
+        ctx.beginPath(); ctx.moveTo(gx+Math.cos(a)*22,gy+Math.sin(a)*22); ctx.lineTo(gx+Math.cos(a)*rr,gy+Math.sin(a)*rr);
+        ctx.strokeStyle="#ffce5c"; ctx.globalAlpha=Math.random()*0.8; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1;
+      }
+    } else {
+      // glistening finish droplets on yarn
+      for(let i=0;i<5;i++){ const p=((t0*2+i*30)%100)/100; const xx=p*w; const yy = p<0.5? h*0.25+(gy-16-h*0.25)*(p/0.5) : gy+ (h*0.78-gy)*((p-0.5)/0.5);
+        ctx.beginPath(); ctx.arc(xx,yy,2,0,7); ctx.fillStyle="#9defff"; ctx.fill(); }
+    }
+    // labels
+    ctx.fillStyle="#94a6c0"; ctx.font="bold 9px monospace"; ctx.textAlign="center"; ctx.fillText("CERAMIC GUIDE",gx,gy+40);
+    t0+=reduce?0:1; requestAnimationFrame(frame);
+  }
+  if(!ctx.roundRect){ ctx.roundRect=function(x,y,w,h,r){return this;};}
+  update(); frame();
+})();
+
+/* ============================================================
+   QC MINI GAME
+============================================================ */
+const qcInputs={ph:["ph",5.5,7.5],visc:["visc",20,60],foy:["foy",0.4,1.2],part:["part",0,0.5]};
+function updateShip(){
+  let pass=true;
+  Object.keys(qcInputs).forEach(k=>{
+    const [id,lo,hi]=qcInputs[k];
+    const v=+document.getElementById(id).value;
+    document.getElementById(id+"-v").textContent = (id==="ph"?v.toFixed(1):id==="part"||id==="foy"?v.toFixed(2):Math.round(v));
+    const ok=v>=lo&&v<=hi;
+    document.getElementById("l-"+id).classList.toggle("ok",ok);
+    if(!ok) pass=false;
+  });
+  const box=document.getElementById("shipbox");
+  box.textContent = pass? t("ship_pass") : t("ship_fail");
+  box.className="shipbox "+(pass?"pass":"fail");
+}
+["ph","visc","foy","part"].forEach(id=>document.getElementById(id).addEventListener("input",updateShip));
+
+/* ============================================================
+   QUIZ
+============================================================ */
+function renderQuiz(){
+  const root=document.getElementById("quizbox");
+  const qs=DATA.quiz[LANG];
+  root.innerHTML="";
+  let answered=0, correct=0;
+  const scoreEl=document.createElement("div"); scoreEl.className="score";
+  qs.forEach((item,qi)=>{
+    const q=document.createElement("div"); q.className="q";
+    const opts=document.createElement("div"); opts.className="opts";
+    q.innerHTML=`<div class="qt">${qi+1}. ${item.q}</div>`;
+    item.o.forEach((o,oi)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=o;
+      b.onclick=()=>{
+        if(b.dataset.locked) return;
+        [...opts.children].forEach(x=>{x.disabled=true; x.dataset.locked="1";});
+        if(oi===item.a){ b.classList.add("correct"); correct++; }
+        else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); }
+        answered++;
+        if(answered===qs.length){
+          let msg = correct===qs.length? t("z_perfect") : correct>=Math.ceil(qs.length*0.6)? t("z_good") : t("z_try");
+          scoreEl.textContent=`${t("z_score")} ${correct}/${qs.length} — ${msg}`;
+        }
+      };
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); root.appendChild(q);
+  });
+  root.appendChild(scoreEl);
+}
+
+/* ============================================================
+   GLOSSARY
+============================================================ */
+function renderGlossary(){
+  const g=document.getElementById("gloss"); g.innerHTML="";
+  DATA.glossary[LANG].forEach(([term,def])=>{
+    const d=document.createElement("div"); d.innerHTML=`<b>${term}</b> — ${def}`; g.appendChild(d);
+  });
+}
+
+/* ============================================================
+   REVEAL ON SCROLL
+============================================================ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* INIT */
+applyStaticI18n();
+renderComponents();
+renderPipeline(0);
+renderQuiz();
+renderGlossary();
+updateShip();
+updateVerdict();
+updateDemoLabels();
+</script>
+</body>
+</html>

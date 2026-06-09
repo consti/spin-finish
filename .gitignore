@@ -1,0 +1,12 @@
+# This public repo publishes only the spin-finish research page (index.html).
+# Other local projects in this workspace are intentionally not tracked here.
+crm/
+website/
+research/
+
+# OS / misc
+.DS_Store
+node_modules/
+*.log
+.env
+.env.*
